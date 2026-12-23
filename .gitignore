@@ -1,0 +1,9 @@
+build/
+eboot.bin
+pkg.gp4
+*.pkg
+sce_module/
+sce_sys/about/
+sce_sys/param.sfo
+assets/patches.bin
+assets/patches-version.txt

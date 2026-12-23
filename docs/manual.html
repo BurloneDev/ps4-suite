@@ -1,0 +1,39 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Manual de PS4 Suite</title><style>
+@page{size:A4;margin:18mm 18mm}body{font:11pt/1.45 "DejaVu Sans",sans-serif;color:#1b2130;margin:0}
+h1{font-size:21pt;margin:0 0 2mm}h2{font-size:14pt;margin:8mm 0 2mm;color:#1d5fb8;break-after:avoid}
+p{margin:0 0 2.5mm}li{margin-bottom:1.6mm}ol,ul{margin:0 0 3mm;padding-left:6mm}code{font:10pt "DejaVu Sans Mono",monospace;background:#eef1f6;padding:0 1mm}
+table{border-collapse:collapse;width:100%;break-inside:avoid}td,th{border-bottom:1px solid #ccd3de;padding:1.8mm 2mm;text-align:left;vertical-align:top}
+.n{background:#fff5dc;padding:3mm 4mm;margin:3mm 0;break-inside:avoid}img{width:100%;margin-top:2mm}figure{margin:3mm 0;break-inside:avoid}figcaption{font-size:9pt;color:#5a6475}</style><h1>PS4 Suite 1.02</h1><p>Manual de instalación y uso, para PS4 con GoldHEN. Reúne control de temperatura, parches de 60 FPS, limpieza y prueba de disco en una sola app. Creada por BurloneDev.</p>
+<h2>1. Instalar</h2><ol>
+<li>Compila el <code>.pkg</code> con los pasos del <code>README.md</code> y cópialo en la raíz de un USB con formato FAT32 o exFAT. Conecta el USB a la PS4.</li>
+<li>Con GoldHEN cargado, abre <b>Ajustes › Debug Settings › Game › Package Installer</b> y elige el archivo. Si tenías una versión anterior, instálala encima.</li></ol>
+<div class="n"><b>Aviso:</b> probada solo en una PS4 Slim con firmware 14.02. Cambia el control del ventilador y archivos de GoldHEN: úsala bajo tu responsabilidad.</div>
+<div class="n">Los parches de 60 FPS y los plugins que ya tenías activados se conservan: la suite usa los mismos archivos de <code>/data/GoldHEN</code>.</div>
+<h2>2. Botones</h2><p><b>L1 / R1</b> cambia de pestaña y <b>Círculo</b> vuelve atrás o sale. En Temperatura y 60 FPS, <b>L2 / R2</b> cambia de perfil.</p>
+<table><tr><th>Pestaña</th><th>Qué hace cada botón</th></tr>
+<tr><td><b>Temperatura</b></td><td>L2 / R2: perfil P1 65, P2 70, P3 75 o P4 79 °C. Cruceta: ±1 °C, entre 60 y 79. <b>X: aplicar.</b> Triángulo: volver a 79 °C.</td></tr>
+<tr><td><b>60 FPS</b></td><td>Cruceta: elegir juego. L2 / R2: Original o 60 FPS. X: ver los parches; dentro, activar o desactivar uno. Cuadrado: <code>game_patch</code>. Options: <code>fliprate_remover</code>. Triángulo: importar del USB y buscar de nuevo.</td></tr>
+<tr><td><b>Estado</b></td><td>Muestra disco, RAM y tiempo encendida. X: «Listo para jugar», que borra los temporales seguros y revisa el espacio libre.</td></tr>
+<tr><td><b>Limpieza</b></td><td>X: escanear; otra vez X: limpiar lo marcado. Cruceta y Cuadrado: elegir y marcar grupos.</td></tr>
+<tr><td><b>Disco</b></td><td>Cruceta: ver cuánto ocupa cada juego. X: medir la velocidad; Círculo cancela. Triángulo: calcular el espacio de nuevo.</td></tr><tr><td><b>Sistema</b></td><td>Cruceta: elegir una opción. X: cambiarla o hacerla. Izquierda y derecha: cambiar los grados de la alerta.</td></tr></table>
+<figure><img src="vista-temperatura.png"><figcaption>Pestaña Temperatura, con datos de ejemplo.</figcaption></figure>
+<h2>3. La pestaña Sistema</h2><table>
+<tr><td><b>Recordar el umbral</b></td><td>Al abrir la suite, aplica solo el último umbral que usaste. Viene encendido.</td></tr>
+<tr><td><b>Alerta de temperatura</b></td><td>Aviso rojo en todas las pestañas al llegar a los grados que elijas, de 70 a 95 °C. Viene en 85.</td></tr>
+<tr><td><b>Guardar respaldo en USB</b></td><td>Copia tus ajustes, <code>plugins.ini</code> y los parches activados a <code>PS4Suite/respaldo.psb</code>. Reemplaza el respaldo anterior.</td></tr>
+<tr><td><b>Restaurar respaldo</b></td><td>Deja los ajustes y los parches como en el respaldo.</td></tr>
+<tr><td><b>Volver todo a Original</b></td><td>Pone el ventilador en 79 °C y apaga todos los parches de juegos, también los que no son de FPS.</td></tr>
+<tr><td><b>Deshacer</b></td><td>Vuelve a como estaba antes de restaurar o de pasar a Original.</td></tr></table>
+<div class="n">El gráfico y la alerta solo funcionan con la suite abierta. Durante un juego no queda nada de la suite corriendo.</div>
+<figure><img src="vista-sistema.png"><figcaption>Pestaña Sistema, con datos de ejemplo.</figcaption></figure>
+<h2>4. Medir la propia app</h2><p>Pulsa <b>L3</b> (el stick izquierdo) para ver cuánto tarda la app en abrir, dibujar la pantalla y buscar juegos. Otra vez L3 lo oculta.</p><h2>5. Antes de jugar</h2><ol><li>En <b>Temperatura</b>, elige un perfil y pulsa X.</li><li>En <b>60 FPS</b>, elige el juego y pulsa R2 hasta que <b>60 FPS</b> diga «En uso». Abajo, <code>game_patch</code> debe decir «Encendido».</li>
+<li>En <b>Estado</b>, pulsa X si quieres limpiar temporales.</li><li>Sal con Círculo y abre el juego.</li></ol>
+<figure><img src="vista-fps.png"><figcaption>Pestaña 60 FPS, con juegos simulados.</figcaption></figure>
+<h2>Si algo no funciona</h2><table>
+<tr><td><b>«GoldHEN no dio permisos»</b></td><td>Carga GoldHEN de nuevo y abre la app.</td></tr>
+<tr><td><b>«Otra versión»</b></td><td>Hay parche, pero para otra versión del juego. A la derecha se ve cuál.</td></tr>
+<tr><td><b>El parche está activo, pero el juego sigue igual</b></td><td>Revisa que <code>game_patch</code> diga «Encendido» y que GoldHEN tenga activada la carga de plugins. Cierra el juego y ábrelo de nuevo.</td></tr>
+<tr><td><b>El juego falla o se cierra</b></td><td>Vuelve a Original con L2.</td></tr>
+<tr><td><b>Disco o RAM dicen «No disponible»</b></td><td>Abre un issue en GitHub con el código que aparece debajo.</td></tr></table>
+<p>La limpieza nunca toca partidas guardadas, juegos, <code>plugins.ini</code> ni la carpeta <code>appcache</code>. Conserva los volcados y logs de las últimas 24 horas.</p>
+<p style="margin-top:6mm;font-size:9pt;color:#5a6475">Créditos: parches de <a href="https://github.com/illusion0001/PS4-PS5-Game-Patch">PS4-PS5-Game-Patch</a>, que se descargan al compilar. Plugins de <a href="https://github.com/GoldHEN/GoldHEN_Plugins_Repository">GoldHEN Plugins Repository</a> 1.188, licencia GPL-3.0; el código fuente está en ese enlace. Fuente Inter, licencia SIL OFL 1.1.</p></html>
