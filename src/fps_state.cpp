@@ -1,6 +1,8 @@
 #include "fps_state.h"
 
 #include <set>
+#include "files.h"
+#include "patch_bundle.h"
 
 namespace fps {
 namespace {
@@ -8,6 +10,18 @@ namespace {
 void say(State &s, MessageKind kind, const std::string &text) {
     s.kind = kind;
     s.message = text;
+}
+
+// Ni la app ni la consola tienen parches: hay que importarlos por USB.
+bool noDatabase() {
+    if (bundle::hasPatches())
+        return false;
+    std::vector<std::string> names;
+    files::list(patches::kXmlDir, &names);
+    for (const std::string &n : names)
+        if (n.size() > 4 && n.compare(n.size() - 4, 4, ".xml") == 0)
+            return false;
+    return true;
 }
 
 void reload(State &s) {
@@ -18,6 +32,7 @@ void reload(State &s) {
     for (size_t i = 0; i < s.games.size(); i++)
         if (s.games[i].id == id)
             s.game = static_cast<int>(i);
+    s.noDatabase = noDatabase();
     s.gamePatch = patches::pluginState(patches::kGamePatch);
     s.fliprate = patches::pluginState(patches::kFliprateRemover);
 }
@@ -38,6 +53,8 @@ void describeGames(State &s) {
     }
     if (s.games.empty())
         say(s, MessageKind::Bad, "No se encontraron juegos instalados.");
+    else if (s.noDatabase)
+        say(s, MessageKind::Bad, "Falta la base de parches. Impórtala desde un USB con Triángulo.");
     else
         say(s, MessageKind::Info, std::to_string(s.games.size()) + " juegos: " +
             std::to_string(sixty) + " con 60 FPS, " + std::to_string(ready - sixty) +

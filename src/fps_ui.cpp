@@ -76,10 +76,12 @@ void details(Canvas &c, const fps::State &s) {
     c.textFit(x, kTop + 16, w, g->title, kFontMedium, kText, kPanel);
     c.text(x, kTop + 62, "Title ID " + g->id + " · Versión " + g->version, kFontSmall, kDim, kPanel);
     if (g->patches.empty()) {
-        const std::string why = g->otherVersions.empty()
+        const std::string why = s.noDatabase
+            ? "Descarga patch1.zip de github.com/illusion0001/PS4-PS5-Game-Patch, descomprímelo en la raíz de un USB, conéctalo y pulsa Triángulo."
+            : g->otherVersions.empty()
             ? "La base de parches no tiene ninguno para este juego."
             : "Hay parches, pero para la versión " + g->otherVersions + " y tienes la " + g->version + ". Hace falta la misma versión del juego.";
-        c.text(x, kTop + 130, g->otherVersions.empty() ? "Sin parches" : "Versión distinta", kFontMedium, kYellow, kPanel);
+        c.text(x, kTop + 130, s.noDatabase ? "Falta la base de parches" : g->otherVersions.empty() ? "Sin parches" : "Versión distinta", kFontMedium, kYellow, kPanel);
         c.textWrap(x, kTop + 190, w, 4, why, kFontSmall, kDim, kPanel);
         return;
     }

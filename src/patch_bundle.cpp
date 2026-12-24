@@ -17,6 +17,9 @@ __asm__(".section .rodata\n"
 
 namespace bundle {
 
+// Sin base, patches.bin esta vacio y lo primero es el byte nulo de bundleEnd.
+bool hasPatches() { return *bundleStart != 0; }
+
 bool find(const std::string &titleId, std::string *xml) {
     for (const char *doc = bundleStart; doc < bundleEnd; doc += strlen(doc) + 1) {
         const char *listEnd = strstr(doc, "</TitleID>");

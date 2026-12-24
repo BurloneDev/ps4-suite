@@ -1,10 +1,10 @@
 # PS4 Suite. Requiere OO_PS4_TOOLCHAIN, clang y lld.
-#   make patches descarga la base de parches (una vez, antes de compilar)
+#   make patches incluye la base de parches en la app (opcional)
 #   make        compila eboot.bin y genera el .pkg
 #   make test   pruebas de PC de la logica
 #   make preview pantallas de ejemplo
 TITLE      := PS4 Suite
-VERSION    := 01.02
+VERSION    := 01.03
 TITLE_ID   := SUIT00001
 CONTENT_ID := IV0000-$(TITLE_ID)_00-PS4SUITE00000000
 
@@ -33,8 +33,9 @@ all: check-env $(CONTENT_ID).pkg
 patches:
 	tools/get_patches.sh
 
+# Sin "make patches" la app se compila sin parches y se importan por USB.
 assets/patches.bin:
-	@echo 'Falta la base de parches: ejecuta make patches'; exit 1
+	touch $@
 
 check-env:
 	@test -n "$(TOOLCHAIN)" || { echo "Falta definir OO_PS4_TOOLCHAIN"; exit 1; }

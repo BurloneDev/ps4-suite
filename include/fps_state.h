@@ -17,6 +17,7 @@ struct State {
     std::vector<Game> games;
     int game = 0, patch = 0;
     bool inPatches = false;   // el foco esta en el panel derecho
+    bool noDatabase = false;  // no hay parches ni en la app ni en la consola
     patches::PluginState gamePatch, fliprate;
     std::string message;
     MessageKind kind = MessageKind::Info;

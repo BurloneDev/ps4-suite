@@ -115,7 +115,7 @@ namespace {
 
 void header(Canvas &c, const suite::State &s) {
     static const char *const kNames[suite::kTabs] = {"Temperatura", "60 FPS", "Estado", "Limpieza", "Disco", "Sistema"};
-    c.text(c.text(kLeft, 42, "PS4 Suite", kFontTitle, kText, kBg) + 18, 63, "1.02", kFontSmall, kFaint, kBg);
+    c.text(c.text(kLeft, 42, "PS4 Suite", kFontTitle, kText, kBg) + 18, 63, "1.03", kFontSmall, kFaint, kBg);
 
     const int t = s.thermal.temperature;
     const std::string value = t >= 0 ? std::to_string(t) + " °C" : "-- °C";

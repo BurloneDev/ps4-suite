@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include "fps_state.h"
 #include "files.h"
+#include "patch_bundle.h"
 #include "sfo_parser.h"
 
 namespace fs = std::filesystem;
@@ -237,6 +238,20 @@ static void testBundle() {
     CHECK(s.games[0].patches.empty() && s.games[0].otherVersions == "01.81");
 }
 
+// App compilada sin la base: lo avisa, y el patch1.zip oficial
+// descomprimido en el USB (patches/xml) la completa.
+static void testNoBundle() {
+    freshDisk();
+    put("/user/app/CUSA00900/app.pkg", makePkg(makeSfo("CUSA00900", "Bloodborne", "01.09")));
+    fps::State s; fps::start(s);
+    CHECK(s.noDatabase && s.kind == fps::MessageKind::Bad && s.games.size() == 1 && s.games[0].patches.empty());
+    CHECK(s.gamePatch.installed && s.fliprate.installed); // los plugins si van incluidos
+    fps::rescan(s); CHECK(s.noDatabase);                  // sin USB sigue el aviso
+    put("/mnt/usb0/patches/xml/CUSA00900.xml", kXml);
+    fps::rescan(s); CHECK(!s.noDatabase && fps::profileAvailable(s.games[0], 60));
+    fps::handle(s, input::R2); CHECK(fps::currentProfile(s.games[0]) == 60);
+}
+
 static void testInput() {
     input::Input in;
     CHECK(in.update(input::Cross) == 0 && in.update(0) == 0 && in.update(input::Cross) == input::Cross && in.update(input::Cross) == 0);
@@ -248,7 +263,9 @@ int main() {
     char dir[] = "/tmp/ps4discoXXXXXX";
     if (!mkdtemp(dir)) return 1;
     g_root = std::string(dir) + "/r";
-    testSfo(); testNames(); testXml(); testIni(); testFlow(); test120(); testUsb(); testBundle(); testInput();
+    testSfo(); testNames(); testXml(); testIni(); testFlow(); test120(); testUsb();
+    if (bundle::hasPatches()) testBundle(); else testNoBundle();
+    testInput();
     fs::remove_all(dir);
     printf("%d comprobaciones, %d fallas\n", g_checks, g_failures);
     return g_failures != 0;

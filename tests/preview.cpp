@@ -46,6 +46,12 @@ int main() {
     s.fps.message = "8 juegos: 5 con 60 FPS, 0 con otros parches y 2 con parches solo para otra versión.";
     drawScreen(c, s); save("fps");
     s.fps.inPatches = true; s.fps.patch = 5; drawScreen(c, s); save("fps_parches");
+    {
+        fps::State sin; sin.gamePatch = {true, false}; sin.fliprate = {true, false}; sin.noDatabase = true;
+        Game g; g.id = "CUSA00000"; g.title = "Days Gone"; g.version = "01.81"; sin.games = {g};
+        sin.kind = fps::MessageKind::Bad; sin.message = "Falta la base de parches. Impórtala desde un USB con Triángulo.";
+        std::swap(s.fps, sin); drawScreen(c, s); save("fps_sin_base"); std::swap(s.fps, sin);
+    }
     s.fps.inPatches = false; s.fps.game = 6; drawScreen(c, s); save("fps_otra");
     drawBusy(c, "Buscando juegos…"); save("buscando");
 

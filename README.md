@@ -10,7 +10,14 @@ App para PS4 con GoldHEN que une PS4 Thermal Control 1.01, PS4 60FPS Patcher 1.0
 
 Creada por **BurloneDev**.
 
-**[Manual de instalación y uso (PDF)](docs/Manual.pdf)**
+**[Descargar el .pkg](https://github.com/BurloneDev/ps4-suite/releases/latest)** · **[Manual de instalación y uso (PDF)](docs/Manual.pdf)**
+
+## Parches de 60 FPS
+La app no trae los parches de juegos: son obra de illusion y otros autores, del proyecto [PS4-PS5-Game-Patch](https://github.com/illusion0001/PS4-PS5-Game-Patch).
+
+1. Descarga [patch1.zip](https://github.com/illusion0001/PS4-PS5-Game-Patch/releases/latest/download/patch1.zip) de ese proyecto.
+2. Descomprímelo en la raíz de un USB. Debe quedar `patches/xml`.
+3. Conecta el USB, abre la pestaña 60 FPS y pulsa Triángulo.
 
 ## Controles
 | Botón | Acción |
@@ -68,11 +75,12 @@ Los juegos se buscan al entrar por primera vez en la pestaña 60 FPS. Ahí tambi
 2. Descarga `toolchain-llvm-18.tar.gz` de [OpenOrbis v0.5.4](https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/tag/v0.5.4) y extráelo.
 3. `export OO_PS4_TOOLCHAIN=/ruta/a/OpenOrbis/PS4Toolchain`
 4. El empaquetador necesita OpenSSL 1.1, que Ubuntu 24.04 no incluye. Compila OpenSSL 1.1.1w y añade su carpeta a `LD_LIBRARY_PATH`.
-5. `make patches` descarga la base de parches (necesita `curl`, `unzip` y `python3`).
-6. `make test` y después `make`.
+5. `make test` y después `make`.
+
+Opcional: con `make patches` antes de compilar, la base de parches queda dentro de tu `.pkg` y no hace falta el USB. Necesita `curl`, `unzip` y `python3`. No publiques ese `.pkg`: los parches no indican licencia.
 
 ## Licencias y créditos
 - Copyright (C) 2026 BurloneDev. El código de este repositorio se publica con GPL-3.0 (ver `LICENSE`).
 - `game_patch.prx` y `fliprate_remover.prx`: [GoldHEN Plugins Repository](https://github.com/GoldHEN/GoldHEN_Plugins_Repository), GPL-3.0. Su código fuente está en la versión [1.188](https://github.com/GoldHEN/GoldHEN_Plugins_Repository/releases/tag/1.188).
-- Parches de juegos: [PS4-PS5-Game-Patch](https://github.com/illusion0001/PS4-PS5-Game-Patch), de illusion y otros autores, nombrados en cada XML. No se incluyen aquí porque ese proyecto no indica una licencia: `make patches` los descarga del original.
+- Parches de juegos: [PS4-PS5-Game-Patch](https://github.com/illusion0001/PS4-PS5-Game-Patch), de illusion y otros autores, nombrados en cada XML. No se incluyen aquí porque ese proyecto no indica una licencia: se descargan del original.
 - [OpenOrbis](https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain), tinyxml2 (zlib) e Inter (SIL OFL 1.1).
