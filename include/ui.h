@@ -11,4 +11,5 @@ void drawThermal(Canvas &c, const thermal::State &s);
 void drawFps(Canvas &c, const fps::State &s);
 void drawPerf(Canvas &c, const perf::State &s); // Estado y Limpieza
 void drawDisk(Canvas &c, const perf::State &s, const storage::State &space);
+void drawPad(Canvas &c, const padtest::State &s);
 void drawTools(Canvas &c, const tools::State &s);

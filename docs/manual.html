@@ -3,9 +3,9 @@
 h1{font-size:21pt;margin:0 0 2mm}h2{font-size:14pt;margin:8mm 0 2mm;color:#1d5fb8;break-after:avoid}
 p{margin:0 0 2.5mm}li{margin-bottom:1.6mm}ol,ul{margin:0 0 3mm;padding-left:6mm}code{font:10pt "DejaVu Sans Mono",monospace;background:#eef1f6;padding:0 1mm}
 table{border-collapse:collapse;width:100%;break-inside:avoid}td,th{border-bottom:1px solid #ccd3de;padding:1.8mm 2mm;text-align:left;vertical-align:top}
-.n{background:#fff5dc;padding:3mm 4mm;margin:3mm 0;break-inside:avoid}img{width:100%;margin-top:2mm}figure{margin:3mm 0;break-inside:avoid}figcaption{font-size:9pt;color:#5a6475}</style><h1>PS4 Suite 1.03</h1><p>Manual de instalación y uso, para PS4 con GoldHEN. Reúne control de temperatura, parches de 60 FPS, limpieza y prueba de disco en una sola app. Creada por BurloneDev.</p>
+.n{background:#fff5dc;padding:3mm 4mm;margin:3mm 0;break-inside:avoid}img{width:100%;margin-top:2mm}figure{margin:3mm 0;break-inside:avoid}figcaption{font-size:9pt;color:#5a6475}</style><h1>PS4 Suite 1.04</h1><p>Manual de instalación y uso, para PS4 con GoldHEN. Reúne control de temperatura, parches de 60 FPS, limpieza, prueba de disco y test de mando en una sola app. Creada por BurloneDev.</p>
 <h2>1. Instalar</h2><ol>
-<li>Descarga <code>PS4-Suite-1.03.pkg</code> de <a href="https://github.com/BurloneDev/ps4-suite/releases">github.com/BurloneDev/ps4-suite/releases</a> y cópialo en la raíz de un USB con formato FAT32 o exFAT. Conecta el USB a la PS4.</li>
+<li>Descarga <code>PS4-Suite-1.04.pkg</code> de <a href="https://github.com/BurloneDev/ps4-suite/releases">github.com/BurloneDev/ps4-suite/releases</a> y cópialo en la raíz de un USB con formato FAT32 o exFAT. Conecta el USB a la PS4.</li>
 <li>Con GoldHEN cargado, abre <b>Ajustes › Debug Settings › Game › Package Installer</b> y elige el archivo. Si tenías una versión anterior, instálala encima.</li></ol>
 <div class="n"><b>Aviso:</b> probada solo en una PS4 Slim con firmware 14.02. Cambia el control del ventilador y archivos de GoldHEN: úsala bajo tu responsabilidad.</div>
 <div class="n">Los parches de 60 FPS y los plugins que ya tenías activados se conservan: la suite usa los mismos archivos de <code>/data/GoldHEN</code>.</div>
@@ -20,9 +20,17 @@ table{border-collapse:collapse;width:100%;break-inside:avoid}td,th{border-bottom
 <tr><td><b>60 FPS</b></td><td>Cruceta: elegir juego. L2 / R2: Original o 60 FPS. X: ver los parches; dentro, activar o desactivar uno. Cuadrado: <code>game_patch</code>. Options: <code>fliprate_remover</code>. Triángulo: importar del USB y buscar de nuevo.</td></tr>
 <tr><td><b>Estado</b></td><td>Muestra disco, RAM y tiempo encendida. X: «Listo para jugar», que borra los temporales seguros y revisa el espacio libre.</td></tr>
 <tr><td><b>Limpieza</b></td><td>X: escanear; otra vez X: limpiar lo marcado. Cruceta y Cuadrado: elegir y marcar grupos.</td></tr>
-<tr><td><b>Disco</b></td><td>Cruceta: ver cuánto ocupa cada juego. X: medir la velocidad; Círculo cancela. Triángulo: calcular el espacio de nuevo.</td></tr><tr><td><b>Sistema</b></td><td>Cruceta: elegir una opción. X: cambiarla o hacerla. Izquierda y derecha: cambiar los grados de la alerta.</td></tr></table>
+<tr><td><b>Disco</b></td><td>Cruceta: ver cuánto ocupa cada juego. X: medir la velocidad; Círculo cancela. Triángulo: calcular el espacio de nuevo.</td></tr><tr><td><b>Mando</b></td><td>X: empezar la prueba. Durante la prueba, los botones solo se prueban. Para terminar, mantén Círculo u Options 2 segundos.</td></tr><tr><td><b>Sistema</b></td><td>Cruceta: elegir una opción. X: cambiarla o hacerla. Izquierda y derecha: cambiar los grados de la alerta.</td></tr></table>
 <figure><img src="vista-temperatura.png"><figcaption>Pestaña Temperatura, con datos de ejemplo.</figcaption></figure>
-<h2>4. La pestaña Sistema</h2><table>
+<h2>4. Probar el mando</h2><ol><li>Abre la pestaña <b>Mando</b>, pulsa <b>X</b> y suelta el mando un segundo: así se mide si los sticks vuelven al centro.</li>
+<li>Pulsa todos los botones. Los que responden quedan en verde.</li>
+<li>Gira cada stick por el borde hasta completar los 24 puntos.</li>
+<li>Aprieta <b>L2</b> y <b>R2</b> a fondo: el mando vibra según la fuerza. Triángulo, Círculo, X y Cuadrado cambian el color de la luz.</li>
+<li>Desliza uno o dos dedos por el panel táctil y púlsalo.</li>
+<li>Para terminar, mantén <b>Círculo</b> u <b>Options</b> 2 segundos.</li></ol>
+<p>El desvío del stick es orientativo: verde hasta 9 %, amarillo hasta 19 % y rojo si es mayor. Los botones Share y PS los usa la consola y no se pueden probar.</p>
+<figure><img src="vista-mando.png"><figcaption>Pestaña Mando, con datos de ejemplo.</figcaption></figure>
+<h2>5. La pestaña Sistema</h2><table>
 <tr><td><b>Recordar el umbral</b></td><td>Al abrir la suite, aplica solo el último umbral que usaste. Viene encendido.</td></tr>
 <tr><td><b>Alerta de temperatura</b></td><td>Aviso rojo en todas las pestañas al llegar a los grados que elijas, de 70 a 95 °C. Viene en 85.</td></tr>
 <tr><td><b>Guardar respaldo en USB</b></td><td>Copia tus ajustes, <code>plugins.ini</code> y los parches activados a <code>PS4Suite/respaldo.psb</code>. Reemplaza el respaldo anterior.</td></tr>
@@ -31,7 +39,7 @@ table{border-collapse:collapse;width:100%;break-inside:avoid}td,th{border-bottom
 <tr><td><b>Deshacer</b></td><td>Vuelve a como estaba antes de restaurar o de pasar a Original.</td></tr></table>
 <div class="n">El gráfico y la alerta solo funcionan con la suite abierta. Durante un juego no queda nada de la suite corriendo.</div>
 <figure><img src="vista-sistema.png"><figcaption>Pestaña Sistema, con datos de ejemplo.</figcaption></figure>
-<h2>5. Medir la propia app</h2><p>Pulsa <b>L3</b> (el stick izquierdo) para ver cuánto tarda la app en abrir, dibujar la pantalla y buscar juegos. Otra vez L3 lo oculta.</p><h2>6. Antes de jugar</h2><ol><li>En <b>Temperatura</b>, elige un perfil y pulsa X.</li><li>En <b>60 FPS</b>, elige el juego y pulsa R2 hasta que <b>60 FPS</b> diga «En uso». Abajo, <code>game_patch</code> debe decir «Encendido».</li>
+<h2>6. Medir la propia app</h2><p>Pulsa <b>L3</b> (el stick izquierdo) para ver cuánto tarda la app en abrir, dibujar la pantalla y buscar juegos. Otra vez L3 lo oculta.</p><h2>7. Antes de jugar</h2><ol><li>En <b>Temperatura</b>, elige un perfil y pulsa X.</li><li>En <b>60 FPS</b>, elige el juego y pulsa R2 hasta que <b>60 FPS</b> diga «En uso». Abajo, <code>game_patch</code> debe decir «Encendido».</li>
 <li>En <b>Estado</b>, pulsa X si quieres limpiar temporales.</li><li>Sal con Círculo y abre el juego.</li></ol>
 <figure><img src="vista-fps.png"><figcaption>Pestaña 60 FPS, con juegos simulados.</figcaption></figure>
 <h2>Si algo no funciona</h2><table>

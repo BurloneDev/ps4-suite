@@ -39,7 +39,7 @@ void runJob(suite::State &s, suite::Job job, input::Input &in) {
         if (percent != shown)
             drawJob(s, phase, percent, "Círculo: cancelar");
         shown = percent;
-        return !(in.update(platform::heldButtons()) & input::Circle);
+        return !(in.update(platform::readPad().buttons) & input::Circle);
     });
     if (job == suite::Job::LoadGames || job == suite::Job::RescanGames)
         s.stats.scanMs = msSince(start);
@@ -61,14 +61,23 @@ int main() {
     state.stats.startMs = msSince(opened);
     draw(state);
     for (;;) {
-        const uint32_t pressed = in.update(platform::heldButtons());
-        const suite::Job job = suite::handle(state, pressed);
+        const input::Pad pad = platform::readPad();
+        const uint32_t pressed = in.update(pad.buttons);
+        // Durante la prueba del mando ningun boton hace otra cosa.
+        const bool testing = state.pad.active();
+        bool changed = pressed != 0;
+        if (testing) {
+            const padtest::Output before = state.pad.output;
+            changed = padtest::update(state.pad, pad) || changed;
+            if (before != state.pad.output)
+                platform::setPadOutput(state.pad.output);
+        }
+        const suite::Job job = testing ? suite::Job::None : suite::handle(state, pressed);
         if (job == suite::Job::Exit)
             break;
         if (job != suite::Job::None)
             runJob(state, job, in);
         const uint64_t now = os::uptimeUs();
-        bool changed = pressed != 0;
         if (now - lastRead >= 1000000) {
             changed = suite::refresh(state) || changed;
             uint64_t total = 0, available = 0;

@@ -1,4 +1,5 @@
 // Dibuja las pantallas con datos simulados.
+#include <math.h>
 #include <stdio.h>
 #include <vector>
 #include "ui.h"
@@ -72,6 +73,15 @@ int main() {
     p.scan.items.push_back({"/data/GoldHEN/a.log", 1, cleaner::GoldhenLogs});
     p.say(perf::Tone::Info, "Escaneo listo. Todavía no se ha borrado nada.");
     drawScreen(c, s); save("limpieza");
+    s.tab = suite::Pad;
+    drawScreen(c, s); save("mando_inicio");
+    padtest::begin(s.pad);
+    input::Pad q; q.connected = true; q.lx = 131; q.ry = 125;
+    for (int i = 0; i < padtest::kRestFrames; i++) padtest::update(s.pad, q);
+    for (int i = 0; i < 17; i++) { const double a = i * 6.2832 / 24; q.lx = uint8_t(128 + 126 * cos(a)); q.ly = uint8_t(128 + 126 * sin(a)); padtest::update(s.pad, q); }
+    q.buttons = input::L1 | input::R1 | input::Up | input::Triangle | input::Square | input::L3 | input::R2; padtest::update(s.pad, q);
+    q.buttons = input::Cross | input::L2; q.l2 = 190; q.lx = 200; q.ly = 70; q.fingers = 2; q.touch[0] = {600, 300}; q.touch[1] = {1400, 640}; padtest::update(s.pad, q);
+    drawScreen(c, s); save("mando"); s.pad = padtest::State();
     s.tab = suite::System;
     s.tools.info = {"CUH-2215B", "14.02", "192.168.1.20", {{"/mnt/usb0", {31ull << 30, 3ull << 30, 28ull << 30}, true}}};
     s.tools.settings.target = 70; s.tools.canUndo = true; s.tools.row = tools::Reset;

@@ -45,9 +45,10 @@ int main() {
             CHECK(handle(s, input::R1) == (t == Disk ? Job::LoadSpace : Job::None) && s.tab == t && s.perf.tab == t - Status);
         }
         run(s, Job::LoadSpace, quiet); CHECK(s.space.loaded);
+        CHECK(handle(s, input::R1) == Job::None && s.tab == Pad && !s.pad.active());
         CHECK(handle(s, input::R1) == Job::None && s.tab == System);
         CHECK(handle(s, input::R1) == Job::None && s.tab == Temperature && writes == 1);
-        handle(s, input::L1);
+        handle(s, input::L1); handle(s, input::L1);
         CHECK(handle(s, input::L1) == Job::None && s.tab == Disk && handle(s, input::Triangle) == Job::LoadSpace);
         CHECK(handle(s, input::Cross) == Job::Perf && s.perfJob == perf::Job::Bench);
         handle(s, input::L1);

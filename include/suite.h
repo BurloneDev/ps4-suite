@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include "fan_control.h"
 #include "fps_state.h"
+#include "pad_test.h"
 #include "perf_state.h"
 #include "storage.h"
 #include "thermal_state.h"
@@ -10,7 +11,7 @@
 
 namespace suite {
 
-enum Tab { Temperature, Fps, Status, Cleaning, Disk, System, kTabs };
+enum Tab { Temperature, Fps, Status, Cleaning, Disk, Pad, System, kTabs };
 
 // Trabajos lentos: main.cpp dibuja un aviso y despues llama a run().
 enum class Job { None, LoadGames, RescanGames, LoadSpace, Perf, Tools, Exit };
@@ -35,6 +36,7 @@ struct State {
     perf::Job perfJob = perf::Job::None;
     storage::State space;     // se calcula al entrar por primera vez a Disco
     tools::State tools;
+    padtest::State pad;
     bool alerting = false;    // la CPU paso la temperatura de alerta
     int privilegeError = 0;
     Stats stats;

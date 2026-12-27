@@ -90,7 +90,7 @@ bool initPad() {
     return g_pad >= 0;
 }
 
-uint32_t heldButtons() {
+input::Pad readPad() {
     static const struct { uint32_t pad, action; } kMap[] = {
         {ORBIS_PAD_BUTTON_UP, input::Up},             {ORBIS_PAD_BUTTON_DOWN, input::Down},
         {ORBIS_PAD_BUTTON_LEFT, input::Left},         {ORBIS_PAD_BUTTON_RIGHT, input::Right},
@@ -99,16 +99,35 @@ uint32_t heldButtons() {
         {ORBIS_PAD_BUTTON_CROSS, input::Cross},       {ORBIS_PAD_BUTTON_CIRCLE, input::Circle},
         {ORBIS_PAD_BUTTON_SQUARE, input::Square},     {ORBIS_PAD_BUTTON_TRIANGLE, input::Triangle},
         {ORBIS_PAD_BUTTON_OPTIONS, input::Options},   {ORBIS_PAD_BUTTON_L3, input::L3},
+        {ORBIS_PAD_BUTTON_R3, input::R3},             {ORBIS_PAD_BUTTON_TOUCH_PAD, input::TouchPad},
     };
+    input::Pad p;
     OrbisPadData d;
     memset(&d, 0, sizeof d);
     if (g_pad < 0 || scePadReadState(g_pad, &d) < 0 || !d.connected)
-        return 0;
-    uint32_t held = 0;
+        return p;
+    p.connected = true;
     for (const auto &m : kMap)
         if (d.buttons & m.pad)
-            held |= m.action;
-    return held;
+            p.buttons |= m.action;
+    p.lx = d.leftStick.x, p.ly = d.leftStick.y, p.rx = d.rightStick.x, p.ry = d.rightStick.y;
+    p.l2 = d.analogButtons.l2, p.r2 = d.analogButtons.r2;
+    p.fingers = d.touch.fingers > 2 ? 2 : d.touch.fingers;
+    for (int i = 0; i < p.fingers; i++)
+        p.touch[i] = {d.touch.touch[i].x, d.touch.touch[i].y};
+    return p;
+}
+
+void setPadOutput(const padtest::Output &o) {
+    if (g_pad < 0)
+        return;
+    const OrbisPadVibeParam vibration = {o.strong, o.weak};
+    scePadSetVibration(g_pad, &vibration);
+    OrbisPadColor color = {o.r, o.g, o.b, 255};
+    if (o.light)
+        scePadSetLightBar(g_pad, &color);
+    else
+        scePadResetLightBar(g_pad);
 }
 
 int requestPrivileges() {

@@ -1,6 +1,6 @@
 # PS4 Suite
 
-App para PS4 con GoldHEN que une PS4 Thermal Control 1.01, PS4 60FPS Patcher 1.02 y PS4 PerfBoost 1.01 en un solo `.pkg` con seis pestañas: Temperatura, 60 FPS, Estado, Limpieza, Disco y Sistema.
+App para PS4 con GoldHEN que une PS4 Thermal Control 1.01, PS4 60FPS Patcher 1.02 y PS4 PerfBoost 1.01 en un solo `.pkg` con siete pestañas: Temperatura, 60 FPS, Estado, Limpieza, Disco, Mando y Sistema.
 
 ![Temperatura](docs/vista-temperatura.png)
 
@@ -33,6 +33,7 @@ La app no trae los parches de juegos: son obra de illusion y otros autores, del 
 | Estado | X «Listo para jugar» |
 | Limpieza | Cruceta elegir, Cuadrado marcar, X escanear y después limpiar |
 | Disco | Cruceta ver el detalle de cada juego, X medir el disco, Triángulo calcular el espacio de nuevo |
+| Mando | X empezar la prueba; mantener Círculo u Options 2 segundos, terminar |
 | Sistema | Cruceta elegir, X cambiar o ejecutar, izquierda y derecha cambiar la alerta |
 
 En las apps separadas los perfiles iban con L1/R1; aquí van con L2/R2 porque L1/R1 cambia de pestaña.
@@ -62,6 +63,7 @@ Los juegos se buscan al entrar por primera vez en la pestaña 60 FPS. Ahí tambi
 - `src/fps_*.cpp`, `patch_*.cpp`, `game_scanner.cpp`, `sfo_parser.cpp`: parches.
 - `src/perf_*.cpp`, `sys_monitor.cpp`, `cleaner.cpp`, `disk_bench.cpp`: estado, limpieza y disco.
 - `src/tools_*.cpp`, `settings.cpp`, `backup.cpp`: ficha del sistema, ajustes y respaldo.
+- `src/pad_test.cpp`, `pad_ui.cpp`: test de mando. La pantalla se dibuja en cada cambio solo mientras dura la prueba.
 - `src/storage.cpp`, `disk_ui.cpp`: espacio por juego y velocidad del disco.
 - `src/ui.cpp`, `canvas.cpp`, `font_data.cpp`: piezas comunes de pantalla.
 - `src/platform_ps4.cpp`, `files_ps4.cpp`, `os_ps4.cpp`: lo que solo existe en la consola.

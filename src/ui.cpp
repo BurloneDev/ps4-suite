@@ -114,8 +114,8 @@ int hintToggle(Canvas &c, int x, int y, const char *name, const char *what, cons
 namespace {
 
 void header(Canvas &c, const suite::State &s) {
-    static const char *const kNames[suite::kTabs] = {"Temperatura", "60 FPS", "Estado", "Limpieza", "Disco", "Sistema"};
-    c.text(c.text(kLeft, 42, "PS4 Suite", kFontTitle, kText, kBg) + 18, 63, "1.03", kFontSmall, kFaint, kBg);
+    static const char *const kNames[suite::kTabs] = {"Temperatura", "60 FPS", "Estado", "Limpieza", "Disco", "Mando", "Sistema"};
+    c.text(c.text(kLeft, 42, "PS4 Suite", kFontTitle, kText, kBg) + 18, 63, "1.04", kFontSmall, kFaint, kBg);
 
     const int t = s.thermal.temperature;
     const std::string value = t >= 0 ? std::to_string(t) + " °C" : "-- °C";
@@ -136,13 +136,19 @@ void header(Canvas &c, const suite::State &s) {
     c.round(kLeft, kY, kWidth, kH, kH / 2, kPanel);
     button(c, kLeft + 24, kY + 17, "L1");
     button(c, kLeft + kWidth - 24 - buttonWidth("R1"), kY + 17, "R1");
-    constexpr int kFirst = kLeft + 100, kTabW = (kWidth - 200) / suite::kTabs;
+    // Cada pestaña mide lo que su nombre, con el mismo margen para todas.
+    int names = 0;
+    for (const char *name : kNames)
+        names += Canvas::width(name, kFontMedium);
+    const int margin = (kWidth - 200 - names) / suite::kTabs;
+    int tx = kLeft + 100;
     for (int i = 0; i < suite::kTabs; i++) {
         const bool on = i == s.tab;
-        const int tx = kFirst + i * kTabW;
+        const int tabW = Canvas::width(kNames[i], kFontMedium) + margin;
         if (on)
-            c.round(tx, kY + 8, kTabW, kH - 16, (kH - 16) / 2, kAccent);
-        textCenter(c, tx, kTabW, kY + 14, kNames[i], kFontMedium, on ? kBg : kDim, on ? kAccent : kPanel);
+            c.round(tx, kY + 8, tabW, kH - 16, (kH - 16) / 2, kAccent);
+        textCenter(c, tx, tabW, kY + 14, kNames[i], kFontMedium, on ? kBg : kDim, on ? kAccent : kPanel);
+        tx += tabW;
     }
 }
 
@@ -181,12 +187,15 @@ void drawScreen(Canvas &c, const suite::State &s) {
         drawFps(c, s.fps);
     else if (s.tab == suite::Disk)
         drawDisk(c, s.perf, s.space);
+    else if (s.tab == suite::Pad)
+        drawPad(c, s.pad);
     else if (s.tab == suite::System)
         drawTools(c, s.tools);
     else
         drawPerf(c, s.perf);
     const char *exit = s.tab == suite::Fps && s.fps.inPatches ? "Volver" : "Salir";
-    hint(c, kLeft + kWidth - Canvas::width(exit, kFontSmall) - 12 - kIcon, kHintY, "O", exit);
+    if (!s.pad.active())
+        hint(c, kLeft + kWidth - Canvas::width(exit, kFontSmall) - 12 - kIcon, kHintY, "O", exit);
     if (s.stats.visible)
         statsPanel(c, s.stats);
 }

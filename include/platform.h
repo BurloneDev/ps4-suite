@@ -3,13 +3,16 @@
 #include <stdint.h>
 #include "canvas.h"
 #include "fan_control.h"
+#include "input.h"
+#include "pad_test.h"
 
 namespace platform {
 bool initVideo();
 Canvas canvas();
 void present();
 bool initPad();
-uint32_t heldButtons();    // combinacion de input::Button
+input::Pad readPad();
+void setPadOutput(const padtest::Output &o); // vibracion y luz
 int requestPrivileges();   // 0 = GoldHEN los concedio
 const fan::Backend &fanBackend();
 void sleepFrame();

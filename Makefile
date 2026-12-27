@@ -4,7 +4,7 @@
 #   make test   pruebas de PC de la logica
 #   make preview pantallas de ejemplo
 TITLE      := PS4 Suite
-VERSION    := 01.03
+VERSION    := 01.04
 TITLE_ID   := SUIT00001
 CONTENT_ID := IV0000-$(TITLE_ID)_00-PS4SUITE00000000
 
@@ -85,7 +85,7 @@ build/tinyxml2.o: third_party/tinyxml2.cpp third_party/tinyxml2.h
 PC_SRC := $(filter-out src/main.cpp src/%_ps4.cpp,$(wildcard src/*.cpp)) third_party/tinyxml2.cpp \
           tests/files_posix.cpp tests/os_posix.cpp
 PC_OBJ := $(patsubst %.cpp,build/pc/%.o,$(PC_SRC))
-TESTS  := fan_control_test thermal_test fps_test perf_test tools_test suite_test
+TESTS  := fan_control_test thermal_test fps_test perf_test tools_test pad_test suite_test
 PC_CXX := $(CXX) -std=c++17 -g -O1 -fsanitize=address,undefined -Wall -Wextra -Iinclude
 
 build/pc/%.o: %.cpp $(wildcard include/*.h)

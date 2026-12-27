@@ -102,6 +102,11 @@ Job handle(State &s, uint32_t pressed) {
             tools::remember(s.tools, s.thermal.applied);
         return Job::None;
     }
+    if (s.tab == Pad) {
+        if (pressed & input::Cross)
+            padtest::begin(s.pad);
+        return Job::None;
+    }
     if (s.tab == System) {
         const bool job = tools::handle(s.tools, pressed);
         updateAlert(s);
